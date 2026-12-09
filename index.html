@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÆTERN — разработка учебных курсов, квизов, чек-листов и тестов</title>
+<meta name="description" content="Закажите разработку учебного курса, квиза, чек-листа или теста. Один файл работает без сервера и интернета, прогресс и заметки сохраняются в браузере. Материалы остаются у Вас навсегда.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0d12">
+<link rel="canonical" href="https://aetern.example/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ÆTERN">
+<meta property="og:title" content="Разработка учебных курсов, квизов, чек-листов и тестов">
+<meta property="og:description" content="Разрабатываем учебные материалы под заказ. Один файл, который остаётся у Вас навсегда: без подписок, работает офлайн, прогресс и заметки в браузере.">
+<meta property="og:url" content="https://aetern.example/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ÆTERN — разработка учебных материалов">
+<meta name="twitter:description" content="Учебные курсы, квизы, чек-листы и тесты под заказ. Файл остаётся у Вас навсегда, работает офлайн.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "ÆTERN — разработка учебных материалов",
+  "serviceType": "Разработка учебных курсов, квизов, чек-листов, тестов",
+  "description": "Заказная разработка учебных курсов и проверочных материалов в виде офлайн-файлов, которые остаются у клиента навсегда.",
+  "areaServed": "RU",
+  "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "RUB"}}
+}
+</script>
+<style>
+:root{
+  --bg:#0a0d12;
+  --card:#141a22;
+  --line:#222b36;
+  --text:#e9eef4;
+  --muted:#8b97a6;
+  --accent:#5eead4;
+  --accent2:#818cf8;
+  --warn:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(600px 420px at 12% -5%, rgba(94,234,212,.13), transparent 60%),
+    radial-gradient(700px 520px at 92% 8%, rgba(129,140,248,.14), transparent 60%),
+    radial-gradient(900px 700px at 50% 112%, rgba(94,234,212,.07), transparent 60%);
+}
+.container{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+a{color:inherit}
+
+/* header */
+.header{position:sticky;top:0;z-index:30;background:rgba(10,13,18,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header__in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.6px;font-size:17px}
+.logo__mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:13px;color:#0a0d12;font-weight:800}
+.logo small{color:var(--muted);font-weight:400;letter-spacing:.4px;font-size:11px}
+.nav{display:flex;gap:28px}
+.nav a{color:var(--muted);text-decoration:none;font-size:14.5px}
+.nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:.2s;background:none;color:var(--text);text-align:center}
+.btn--glass{background:var(--card);border-color:var(--line)}
+.btn--glass:hover{border-color:var(--accent);color:var(--accent)}
+.btn--grad{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a0d12;box-shadow:0 10px 30px -10px rgba(94,234,212,.5)}
+.btn--grad:hover{transform:translateY(-1px)}
+.btn--ghost{border-color:var(--line);color:var(--muted)}
+.btn--ghost:hover{color:var(--text);border-color:var(--muted)}
+
+/* hero */
+.hero{padding:96px 0 40px;text-align:center}
+.hero__badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.25);padding:7px 16px;border-radius:999px;font-weight:600;margin-bottom:26px}
+.hero h1{font-size:clamp(38px,6.2vw,70px);line-height:1.02;letter-spacing:-.03em;max-width:900px;margin:0 auto;background:linear-gradient(180deg,#fff,#b9c2cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;color:var(--muted);max-width:720px;margin:24px auto 36px}
+.hero__cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero__cta .hint{width:100%;font-size:13px;color:var(--muted);margin-top:6px}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:40px auto 0;border:1px solid var(--line);border-radius:18px;padding:22px 28px;background:var(--card)}
+.stats div b{font-size:25px;display:block;letter-spacing:-.02em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats div span{font-size:13px;color:var(--muted)}
+
+/* mock */
+.mock{position:relative;max-width:920px;margin:50px auto 0;border-radius:22px;padding:2px;background:linear-gradient(160deg,rgba(94,234,212,.35),rgba(129,140,248,.35),transparent 60%);box-shadow:0 40px 90px -40px rgba(94,234,212,.25)}
+.mock__in{background:var(--card);border-radius:20px;padding:24px;text-align:left}
+.mock__row{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
+.mk__label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mk__side{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(255,255,255,.02)}
+.mk__list{display:grid;gap:8px;margin-top:12px}
+.mk__item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid transparent}
+.mk__item.on{border-color:rgba(94,234,212,.3);background:rgba(94,234,212,.08);color:var(--accent);font-weight:600}
+.mk__item.off{color:var(--muted)}
+.mk__item.done .p{background:var(--accent);border-color:var(--accent);color:#0a0d12}
+.mk__item .p{width:16px;height:16px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:9px}
+.mk__item.on .p{border-color:var(--accent)}
+.mk__main{border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
+.mk__prog{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.mk__bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.mk__bar span{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.mk__q{margin-top:22px;font-size:15px;color:var(--muted)}
+.mk__options{display:grid;gap:10px;margin-top:16px}
+.mk__opt{border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px}
+.mk__opt.right{border-color:rgba(94,234,212,.4);background:rgba(94,234,212,.08);color:var(--accent)}
+.mk__note{display:flex;align-items:center;gap:10px;margin-top:18px;padding:12px 14px;border-left:3px solid var(--accent2);background:rgba(129,140,248,.08);font-size:13px;color:var(--muted);border-radius:0 10px 10px 0}
+.mk__note b{color:var(--text);font-weight:600}
+
+/* reveal animations */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.1s}
+.reveal[data-delay="2"]{transition-delay:.2s}
+.reveal[data-delay="3"]{transition-delay:.3s}
+.hero__in{animation:fadeUp .8s cubic-bezier(.22,.61,.36,1) both}
+.step{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) both}
+.step:nth-child(1){animation-delay:.05s}
+.step:nth-child(2){animation-delay:.15s}
+.step:nth-child(3){animation-delay:.25s}
+.step:nth-child(4){animation-delay:.35s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero__in,.step{animation:none}
+}
+
+/* sections */
+.sec{padding:96px 0}
+.sec__head{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec__label{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:600;margin-bottom:14px}
+.sec h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.02em;line-height:1.08;max-width:820px;margin:0 auto}
+.sec__head p{color:var(--muted);font-size:17px;margin-top:18px}
+
+/* pain / value */
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pain>div{border:1px solid var(--line);border-radius:18px;padding:32px;background:var(--card)}
+.pain h3{font-size:24px;letter-spacing:-.01em;margin-bottom:20px;line-height:1.15}
+.pain ul{list-style:none;display:grid;gap:16px}
+.pain li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--muted)}
+.pain .i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
+.pain .i--x{background:rgba(248,113,113,.12);color:#f87171}
+.pain .i--ok{background:rgba(94,234,212,.12);color:var(--accent)}
+.pain__x b{color:var(--muted);font-weight:700}
+.pain__ok b{color:var(--text);font-weight:600}
+.pain__ok{border-color:rgba(94,234,212,.3)!important;background:linear-gradient(160deg,rgba(94,234,212,.05),var(--card))!important}
+
+/* what we build */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gcard{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--card);transition:.25s}
+.gcard:hover{border-color:rgba(94,234,212,.4);transform:translateY(-3px)}
+.gcard__ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;margin-bottom:18px;background:rgba(94,234,212,.1);color:var(--accent)}
+.gcard.c2 .gcard__ic{background:rgba(129,140,248,.12);color:var(--accent2)}
+.gcard.c3 .gcard__ic{background:rgba(251,191,36,.12);color:var(--warn)}
+.gcard.c4 .gcard__ic{background:rgba(244,114,182,.12);color:#f472b6}
+.gcard h3{font-size:19px;margin-bottom:8px}
+.gcard p{color:var(--muted);font-size:15px}
+.gcard ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.gcard ul li{font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:flex-start}
+.gcard ul li::before{content:"✓";color:var(--accent);flex:none}
+.gcard ul.checklist li::before{content:""}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);position:relative;display:flex;align-items:center;gap:18px}
+.step i{font-style:normal;font-weight:800;font-size:64px;line-height:1;flex:none;letter-spacing:-.02em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;min-width:64px}
+.step__text{display:flex;flex-direction:column}
+.step b{font-size:17px;margin-bottom:8px}
+.step span{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* pricing */
+.price__wrap{max-width:560px;margin:0 auto;border:1px solid rgba(94,234,212,.4);border-radius:24px;padding:40px;background:linear-gradient(160deg,rgba(94,234,212,.07),rgba(129,140,248,.07));text-align:center;position:relative}
+.price__tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a0d12;font-size:12px;font-weight:800;padding:6px 16px;border-radius:999px;letter-spacing:.06em;white-space:nowrap}
+.price__head{font-size:24px;font-weight:700;margin-bottom:8px}
+.price__once{font-size:15px;color:var(--muted);max-width:420px;margin:0 auto}
+.price__includes{margin:26px 0;text-align:left;display:grid;gap:12px}
+.price__includes li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#cfd6df}
+.price__includes li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(94,234,212,.15);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px;margin-top:2px}
+.price__note{font-size:13px;color:var(--muted);margin-top:16px}
+.mini-price{margin-top:30px;text-align:center}
+.mini-price .two{display:flex;justify-content:center;gap:20px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.mini-price .two span{display:flex;gap:7px;align-items:center}
+.mini-price .two svg{width:15px;height:15px;color:var(--accent);flex:none}
+
+/* guarantee */
+.guarantee{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:34px;background:var(--card);max-width:900px;margin:0 auto}
+.guarantee__seal{width:90px;height:90px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;text-align:center;color:var(--accent);font-weight:800;font-size:12px;line-height:1.2;box-shadow:0 0 0 6px rgba(94,234,212,.08)}
+.guarantee h3{font-size:24px;margin-bottom:10px}
+.guarantee p{color:var(--muted);font-size:15px}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq__item{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.faq__q{width:100%;background:none;border:none;color:var(--text);font-size:16px;font-weight:600;padding:20px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:16px}
+.faq__q .p{flex:none;transition:.25s;color:var(--accent);font-size:18px}
+.faq__item.open .p{transform:rotate(45deg)}
+.faq__a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq__a div{padding:0 22px 20px;color:var(--muted);font-size:15px}
+
+/* form */
+.form__wrap{max-width:600px;margin:0 auto;border:1px solid var(--line);border-radius:22px;padding:40px;background:var(--card)}
+.form__wrap h3{font-size:24px;text-align:center}
+.form__wrap>p{text-align:center;color:var(--muted);font-size:15px;margin:10px 0 26px}
+.fld{margin-bottom:18px}
+.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text);font-size:15px;font-family:inherit;transition:.2s;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,234,212,.12)}
+.fld--err input,.fld--err select,.fld--err textarea{border-color:#f87171}
+.form__err{font-size:13px;color:#f87171;margin-top:12px;min-height:18px;text-align:center}
+.form__ok{padding:18px;border-radius:14px;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.3);color:var(--accent);text-align:center}
+.form__ok b{display:block;font-size:18px;margin-bottom:6px}
+.form__ok span{font-size:14px;color:#cfd6df}
+.form__privacy{font-size:12px;color:var(--muted);text-align:center;margin-top:16px;line-height:1.4}
+
+/* footer */
+.footer{border-top:1px solid var(--line);padding:32px 0}
+.footer__in{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:12px}
+.footer__in a{color:var(--muted)}
+.footer__in a:hover{color:var(--accent)}
+
+@media(max-width:900px){
+  .nav{display:none}
+  .cards,.steps,.stats,.pain{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .mock__row{grid-template-columns:1fr}
+  .guarantee{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .container{padding:0 20px}
+  .hero{padding:64px 0 24px}
+  .hero h1{font-size:clamp(32px,9vw,44px)}
+  .hero p{font-size:17px}
+  .sec{padding:64px 0}
+  .sec__head{margin-bottom:40px}
+  .sec h2{font-size:clamp(26px,7.5vw,34px)}
+  .header__in{height:64px}
+  .price__wrap{margin-left:0;margin-right:0}
+  .gcard,.step,.pain>div{padding:24px}
+  .step{gap:14px}
+  .step i{font-size:48px;min-width:48px}
+  .form__wrap{padding:30px 22px}
+}
+@media(max-width:480px){
+  .stats{grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+  .stats div b{font-size:21px}
+  .mock__in{padding:16px}
+  .mk__main{padding:18px}
+  .steps{gap:12px}
+  .step{flex-direction:column;align-items:flex-start;gap:4px}
+  .step__text{width:100%}
+  .price__wrap{padding:34px 22px}
+  .price__includes li{font-size:14px}
+  .guarantee{padding:26px 20px}
+  .faq__q{font-size:15px;padding:18px 18px}
+  .hero__cta{gap:12px}
+  .btn{width:100%;justify-content:center}
+  .hero__cta .hint{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__in">
+    <div class="logo"><span class="logo__mark">Æ</span> ÆTERN <small>разработка учебных материалов</small></div>
+    <nav class="nav">
+      <a href="#what">Что создаём</a>
+      <a href="#how">Как работает</a>
+      <a href="#cost">Стоимость</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--grad" href="https://max.ru/u/f9LHodD0cOLc_WX09gercBKp3txffkVzfkHdLuAKzeWwMtwdpl6wbdcWoAc" target="_blank" rel="noopener">Написать в «Макс»</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero__in">
+    <div class="hero__badge">● заказать разработку · один файл · платите один раз</div>
+    <h1>Разработаем учебные материалы, которые останутся <em>у Вас навсегда</em></h1>
+    <p>Создаём под заказ учебные курсы, квизы, чек-листы и тесты. Готовые файлы с теорией, практикой и проверкой работают без сервера и интернета, а прогресс и заметки сохраняются в браузере. Никаких подписок на платформы.</p>
+    <div class="hero__cta">
+      <a href="https://max.ru/u/f9LHodD0cOLc_WX09gercBKp3txffkVzfkHdLuAKzeWwMtwdpl6wbdcWoAc" target="_blank" rel="noopener" class="btn btn--grad">Написать в «Макс» →</a>
+      <a href="#what" class="btn btn--glass">Что мы создаём</a>
+      <span class="hint">Обсудим задачу · согласуем стоимость · вы получите файл и владеете им навсегда</span>
+    </div>
+    <div class="stats">
+      <div><b>1×</b><span>оплата навсегда</span></div>
+      <div><b>1</b><span>файл — Ваш материал</span></div>
+      <div><b>100%</b><span>материалов у Вас</span></div>
+      <div><b>0</b><span>подписок и серверов</span></div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock__in">
+        <div class="mock__row">
+          <div class="mk__side">
+            <div class="mk__label">Пример структуры курса</div>
+            <div class="mk__list">
+              <div class="mk__item done"><span class="p">✓</span> Теория</div>
+              <div class="mk__item done"><span class="p">✓</span> Практика</div>
+              <div class="mk__item on"><span class="p"></span> Проверка</div>
+              <div class="mk__item off"><span class="p"></span> Итоги</div>
+            </div>
+          </div>
+          <div class="mk__main">
+            <div class="mk__prog"><span>Проверка знаний</span><span>прогресс 62%</span></div>
+            <div class="mk__bar"><span></span></div>
+            <div class="mk__q">Пример вопроса из разработанного нами курса:</div>
+            <div class="mk__options">
+              <div class="mk__opt right">✓ Ваш файл остаётся у Вас навсегда</div>
+              <div class="mk__opt">✕ Нужна ежемесячная подписка</div>
+            </div>
+            <div class="mk__note">● <span><b>Прогресс и заметки сохраняются.</b> Вернётесь завтра — продолжите ровно с этого места, офлайн.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container">
+    <div class="pain reveal">
+      <div class="pain__x">
+        <h3>Почему заказывать у нас</h3>
+        <ul>
+          <li><span class="i i--x">✕</span><span><b>Готовые платформы</b> ограничивают формат, а материалы остаются чужими.</span></li>
+          <li><span class="i i--x">✕</span><span><b>Самостоятельная разработка</b> забирает недели и не даёт офлайн-результата.</span></li>
+          <li><span class="i i--x">✕</span><span><b>Подписки дорожают</b> и «выключают» доступ, когда хотят.</span></li>
+        </ul>
+      </div>
+      <div class="pain__ok">
+        <h3>Мы делаем под Вашу задачу</h3>
+        <ul>
+          <li><span class="i i--ok">✓</span><span><b>Разработка на заказ</b> — курс или проверочный материал под Ваш формат.</span></li>
+          <li><span class="i i--ok">✓</span><span><b>Один файл</b> — вы получаете материал и владеете им навсегда.</span></li>
+          <li><span class="i i--ok">✓</span><span><b>Оплата один раз</b>, никаких продлений и подписок.</span></li>
+          <li><span class="i i--ok">✓</span><span><b>Работает офлайн</b> — прогресс и заметки хранятся в браузере.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="what">
+  <div class="container">
+    <div class="sec__head">
+      <div class="sec__label">Что мы создаём</div>
+      <h2>Учебные материалы под заказ</h2>
+      <p>От полноценного курса до компактного теста — разрабатываем в виде офлайн-файлов, которые остаются у Вас.</p>
+    </div>
+    <div class="cards reveal">
+      <div class="gcard c1">
+        <div class="gcard__ic">◆</div>
+        <h3>Учебные курсы</h3>
+        <p>Полный курс с теорией, практикой и проверкой знаний в одном потоке.</p>
+        <ul>
+          <li>Структура под Вашу аудиторию</li>
+          <li>Задания и примеры</li>
+          <li>Прогресс и заметки</li>
+        </ul>
+      </div>
+      <div class="gcard c2">
+        <div class="gcard__ic">✓</div>
+        <h3>Тесты</h3>
+        <p>Вопросы с мгновенной проверкой и обратной связью по ответам.</p>
+        <ul>
+          <li>Разные типы вопросов</li>
+          <li>Трекинг результатов</li>
+          <li>Работа офлайн</li>
+        </ul>
+      </div>
+      <div class="gcard c3">
+        <div class="gcard__ic">✎</div>
+        <h3>Квизы</h3>
+        <p>Лёгкие интерактивные проверки, идеальны для закрепления и вовлечения.</p>
+        <ul>
+          <li>Короткие раунды вопросов</li>
+          <li>Обратная связь по ответу</li>
+          <li>Оценка сразу</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gcard c4" style="margin-top:20px">
+      <div class="gcard__ic" style="background:rgba(244,114,182,.12);color:#f472b6">☑</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+          <div style="max-width:720px">
+            <h3 style="font-size:19px;margin-bottom:8px">Чек-листы</h3>
+            <p style="color:var(--muted);font-size:15px">Списки шагов, задач и критериев с отметками о выполнении. Сохраняются в браузере и всегда под рукой.</p>
+          </div>
+          <ul class="checklist" style="list-style:none;display:grid;gap:8px;margin-top:0">
+            <li style="font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:flex-start"><span style="color:var(--accent)">✓</span> Отметки выполнения</li>
+            <li style="font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:flex-start"><span style="color:var(--accent)">✓</span> Прогресс по списку</li>
+            <li style="font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:flex-start"><span style="color:var(--accent)">✓</span> Автономная работа в браузере</li>
+          </ul>
+        </div>
+    </div>
+    <div class="cards reveal" style="margin-top:24px">
+      <div class="gcard">
+        <div class="gcard__ic">⚙</div>
+        <h3>Прогресс в браузере</h3>
+        <ul>
+          <li>Отметки пройденных шагов</li>
+          <li>Продолжение с того же места</li>
+          <li>Сохранение без аккаунта</li>
+        </ul>
+      </div>
+      <div class="gcard c2">
+        <div class="gcard__ic">⇄</div>
+        <h3>Работает офлайн</h3>
+        <ul>
+          <li>Без сервера и платформы</li>
+          <li>Без интернета</li>
+          <li>Файл — единственный носитель</li>
+        </ul>
+      </div>
+      <div class="gcard c3">
+        <div class="gcard__ic">∞</div>
+        <h3>Доступ навсегда</h3>
+        <ul>
+          <li>Оплата один раз</li>
+          <li>Никаких подписок</li>
+          <li>Вечное владение материалом</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="container">
+    <div class="sec__head">
+      <div class="sec__label">Как это работает</div>
+      <h2>От заявки до готового файла — по шагам</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><i>1</i><div class="step__text"><b>Оставьте заявку</b><span>Опишите тему и нужный формат: курс, тест, квиз или чек-лист.</span></div></div>
+      <div class="step"><i>2</i><div class="step__text"><b>Обсудим задачу</b><span>Свяжемся, уточним требования и согласуем стоимость.</span></div></div>
+      <div class="step"><i>3</i><div class="step__text"><b>Разрабатываем</b><span>Собираем материал в один офлайн-файл под Вашу задачу.</span></div></div>
+      <div class="step"><i>4</i><div class="step__text"><b>Вы получаете файл</b><span>Он Ваш навсегда, без подписок и продлений.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cost">
+  <div class="container">
+    <div class="sec__head">
+      <div class="sec__label">Стоимость</div>
+      <h2>Стоимость под Вашу задачу</h2>
+    </div>
+    <div class="price__wrap reveal">
+      <span class="price__tag">РАЗОВАЯ РАЗРАБОТКА</span>
+      <div class="price__head">Рассчитаем смету бесплатно</div>
+      <div class="price__once">Цена зависит от формата, темы и объёма материала. После заявки пришлём расчёт — без скрытых платежей.</div>
+      <ul class="price__includes">
+        <li>Один файл — весь Ваш материал</li>
+        <li>Прогресс и заметки с сохранением в браузере</li>
+        <li>Работа без сервера и интернета</li>
+        <li>Доступ навсегда · без подписок и доплат</li>
+        <li>Вы владеете готовым материалом</li>
+      </ul>
+      <a href="https://max.ru/u/f9LHodD0cOLc_WX09gercBKp3txffkVzfkHdLuAKzeWwMtwdpl6wbdcWoAc" target="_blank" rel="noopener" class="btn btn--grad" style="width:100%;justify-content:center">Написать в «Макс»</a>
+      <div class="price__note">Расчёт стоимости — бесплатно и ни к чему не обязывает.</div>
+    </div>
+    <div class="mini-price">
+      <div class="two">
+        <span>✓ одна оплата</span>
+        <span>✓ материал Ваш</span>
+        <span>✓ без подписок</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container">
+    <div class="guarantee reveal">
+      <div class="guarantee__seal">100%<br>ГАРАНТИЯ</div>
+      <div>
+        <h3>Вы получите готовый файл — или вернём деньги</h3>
+        <p>Если разработка будет сорвана по нашей вине, полностью вернём оплату. Вы либо получаете материал, либо деньги — без риска.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="container">
+    <div class="sec__head">
+      <div class="sec__label">Вопросы</div>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq__item open">
+        <button class="faq__q">Что вы разрабатываете?<span class="p">+</span></button>
+        <div class="faq__a"><div>Учебные курсы, тесты, квизы и чек-листы. Любой из форматов собираем в один офлайн-файл под Вашу задачу.</div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Сколько времени занимает разработка?<span class="p">+</span></button>
+        <div class="faq__a"><div>Зависит от объёма: чек-лист или тест готовы быстро, полноценный курс — от нескольких дней. Точный срок согласуем до старта.</div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Это подписка?<span class="p">+</span></button>
+        <div class="faq__a"><div>Нет. Вы платите один раз за разработку и получаете файл навсегда. Никаких ежемесячных платежей.</div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Что я получу в итоге?<span class="p">+</span></button>
+        <div class="faq__a"><div>Готовый HTML-файл: курс, тест, квиз или чек-лист. Открывается в любом браузере, работает офлайн.</div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Нужен ли интернет?<span class="p">+</span></button>
+        <div class="faq__a"><div>После получения файла — нет. Прогресс и заметки сохраняются в браузере, всё работает офлайн.</div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q">Как я оплачу работу?<span class="p">+</span></button>
+        <div class="faq__a"><div>После заявки свяжемся, согласуем стоимость и вышлем платёжную ссылку удобным для Вас способом.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="order">
+  <div class="container">
+    <div class="sec__head">
+      <div class="sec__label">Заявка</div>
+      <h2>Закажите разработку учебных материалов</h2>
+      <p>Укажите контакт, формат и тему. Мы свяжемся в рабочее время.</p>
+    </div>
+    <div class="form__wrap reveal" id="orderForm">
+      <h3>Заявка на разработку</h3>
+      <p>Заполните форму — заявка придёт нам на почту. Мы свяжемся и рассчитаем стоимость.</p>
+      <form data-order action="https://formsubmit.co/sl_odin%40mail.ru" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Новая заявка на разработку — ÆTERN">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="fld">
+          <label for="ofName">Ваше имя</label>
+          <input id="ofName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+        </div>
+        <div class="fld">
+          <label for="ofContact">Контакт (почта или Telegram)</label>
+          <input id="ofContact" name="contact" type="text" placeholder="example@mail.ru или @username" autocomplete="email">
+        </div>
+        <div class="fld">
+          <label for="ofFormat">Что нужно разработать</label>
+          <select id="ofFormat" name="format">
+            <option value="">Выберите формат…</option>
+            <option>Учебный курс</option>
+            <option>Тест</option>
+            <option>Квиз</option>
+            <option>Чек-лист</option>
+            <option>Несколько форматов</option>
+            <option>Ещё не решил(а) — нужна консультация</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="ofTopic">Тема и Ваши пожелания</label>
+          <textarea id="ofTopic" name="topic" rows="3" placeholder="Например: курс по финансовой грамотности, 6 модулей, с тестами в конце"></textarea>
+        </div>
+        <button type="submit" class="btn btn--grad" style="width:100%;justify-content:center">Оставить заявку</button>
+        <div class="form__err" data-err></div>
+        <div class="form__privacy">Оставьте контакт — мы свяжемся сами и ничего не отправим без Вашего подтверждения.<br>Или напишите нам напрямую в <a href="https://max.ru/u/f9LHodD0cOLc_WX09gercBKp3txffkVzfkHdLuAKzeWwMtwdpl6wbdcWoAc" target="_blank" rel="noopener" style="color:var(--accent)">«Макс»</a>.</div>
+      </form>
+      <div class="form__ok" data-ok hidden>
+        <b>Заявка принята</b>
+        <span>Мы свяжемся в течение рабочего времени, обсудим задачу и рассчитаем стоимость разработки.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__in">
+    <span>ÆTERN · разработка учебных материалов</span>
+    <span>Курсы · тесты · квизы · чек-листы</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.faq__item');
+  items.forEach(function(el){
+    var q = el.querySelector('.faq__q');
+    q.addEventListener('click', function(){
+      var open = el.classList.contains('open');
+      items.forEach(function(e){e.classList.remove('open');e.querySelector('.faq__a').style.maxHeight=null});
+      if(!open){el.classList.add('open');el.querySelector('.faq__a').style.maxHeight=el.querySelector('.faq__a').scrollHeight+'px';}
+    });
+  });
+
+  var form = document.querySelector('form[data-order]');
+  var errBox = document.querySelector('[data-err]');
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('visible'); ro.unobserve(en.target); }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(function(el){ ro.observe(el); });
+  } else {
+revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  function mark(el, bad){
+    var fld = el.closest('.fld');
+    if(fld) fld.classList.toggle('fld--err', bad);
+  }
+  form.addEventListener('submit', function(e){
+    var name = form.name.value.trim();
+    var contact = form.contact.value.trim();
+    mark(form.name, !name); mark(form.contact, !contact);
+    errBox.textContent='';
+    if(!name || !contact){
+      e.preventDefault();
+      if(!name){errBox.textContent='Пожалуйста, укажите Ваше имя.';form.name.focus();}
+      else if(!contact){errBox.textContent='Укажите контакт — почту или Telegram.';form.contact.focus();}
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
